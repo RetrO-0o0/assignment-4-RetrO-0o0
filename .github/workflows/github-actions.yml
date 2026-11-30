@@ -13,10 +13,10 @@ jobs:
           options: --add-host=host.docker.internal:host-gateway
 
           env:
-            HTTP_PROXY: http://host.docker.internal:10808
-            HTTPS_PROXY: http://host.docker.internal:10808
-            ALL_PROXY: http://host.docker.internal:10808
-            NO_PROXY: localhost,127.0.0.0/8,::1
+            http_proxy: http://host.docker.internal:10808
+            https_proxy: http://host.docker.internal:10808
+            all_proxy: http://host.docker.internal:10808
+            no_proxy: localhost,127.0.0.0/8,::1
 
         runs-on: self-hosted
         timeout-minutes: 120
