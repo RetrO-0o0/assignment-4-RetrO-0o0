@@ -10,7 +10,7 @@ jobs:
         container:
           image: cuaesd/aesd-autotest:24-assignment4-buildroot
 
-          options: --add-host=host.docker.internal:host-gateway --user 1001:1001
+          options: --add-host=host.docker.internal:host-gateway
 
           env:
             http_proxy: http://host.docker.internal:10808
@@ -29,15 +29,16 @@ jobs:
           - uses: webfactory/ssh-agent@v0.9.0
             with:
                 ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-          - name : Check execution environment
-            run  : |
-              whoami
-              id
-              pwd
+          #- name : Check execution environment
+           # run  : |
+            #  whoami
+             # id
+              #pwd
 
           - name: Run full test
             env:
               GIT_SSH_COMMAND: "ssh -o StrictHostKeyChecking=no"
+              FORCE_UNSAFE_CONFIGURE: "1"
             run: ./full-test.sh
           - name: Cleanup
             if: always()
