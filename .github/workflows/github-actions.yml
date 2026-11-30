@@ -10,7 +10,7 @@ jobs:
         container:
           image: cuaesd/aesd-autotest:24-assignment4-buildroot
 
-          options: --add-host=host.docker.internal:host-gateway
+          options: --add-host=host.docker.internal:host-gateway --user 1001:1001
 
           env:
             http_proxy: http://host.docker.internal:10808
